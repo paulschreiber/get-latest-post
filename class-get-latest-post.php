@@ -1,32 +1,45 @@
 <?php
-/*
-Plugin Name: Get Latest Post
-Plugin URI: http://paulschreiber.com/blog/2011/02/04/how-to-display-the-latest-blog-post-on-a-wordpress-page/
-Description: Adds a shortcode tag [get_latest_post] to display an excerpt from the latest post
-Version: 0.3
-Author: Paul Schreiber
-Author URI: http://paulschreiber.com/
-*/
+/**
+ * Get_Latest_Post class.
+ *
+ * @package Get_Latest_Post
+ */
 
-/*
-	Copyright 2011-15 Paul Schreiber <paul at paulschreiber.com>
+defined( 'ABSPATH' ) || exit;
 
-	Released under the GPL, version 2.
-*/
-
+/**
+ * Shortcode handler for displaying the latest post.
+ */
 class Get_Latest_Post {
+	/**
+	 * Renders the latest post's title and excerpt.
+	 *
+	 * @return string The HTML, or an empty string if there are no posts.
+	 */
 	public static function show() {
-		$content = false;
-		$query   = new WP_Query( 'showposts=1' );
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$content = "<p class='title'><a href='" . get_permalink() . "'>" . get_the_title() . "</a></p>\n<p class='excerpt'>" . get_the_excerpt() . '</p>';
+		$query = new WP_Query(
+			[
+				'posts_per_page'      => 1,
+				'no_found_rows'       => true,
+				'ignore_sticky_posts' => true,
+			]
+		);
+
+		if ( ! $query->have_posts() ) {
+			return '';
 		}
+
+		$query->the_post();
+		ob_start();
+		?>
+<div class='latest-post'>
+<p class='title'><a href='<?php echo esc_url( get_permalink() ); ?>'><?php echo wp_kses_post( get_the_title() ); ?></a></p>
+<p class='excerpt'><?php echo wp_kses_post( get_the_excerpt() ); ?></p>
+</div>
+		<?php
 		wp_reset_postdata();
 
-		if ( $content ) {
-			return "<div class='latest-post'>$content</div>";
-		}
+		return trim( ob_get_clean() );
 	}
 }
 
