@@ -8,15 +8,16 @@ Author: Paul Schreiber
 Author URI: http://paulschreiber.com/
 */
 
-/*  Copyright 2011-15 Paul Schreiber <paul at paulschreiber.com>
+/*
+	Copyright 2011-15 Paul Schreiber <paul at paulschreiber.com>
 
-    Released under the GPL, version 2.
+	Released under the GPL, version 2.
 */
 
 class Get_Latest_Post {
 	public static function show() {
 		$content = false;
-		$query = new WP_Query( 'showposts=1' );
+		$query   = new WP_Query( 'showposts=1' );
 		while ( $query->have_posts() ) {
 			$query->the_post();
 			$content = "<p class='title'><a href='" . get_permalink() . "'>" . get_the_title() . "</a></p>\n<p class='excerpt'>" . get_the_excerpt() . '</p>';
@@ -29,5 +30,4 @@ class Get_Latest_Post {
 	}
 }
 
-add_shortcode( 'get_latest_post', array( 'Get_Latest_Post', 'show' ) );
-?>
+add_shortcode( 'get_latest_post', [ 'Get_Latest_Post', 'show' ] );
