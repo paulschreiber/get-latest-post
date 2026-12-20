@@ -3,11 +3,13 @@
 **Author URI**: http://paulschreiber.com/ \
 **Plugin URI**: http://paulschreiber.com/blog/2011/02/04/how-to-display-the-latest-blog-post-on-a-wordpress-page/ \
 **Contributors:** paulschreiber \
-**Tags:** get_latest_post, post, posts, formatting, list, shortcode \
+**Tags:** get_latest_post, post, posts, list, shortcode \
 **Requires at least:** 6.3 \
 **Requires PHP:** 7.4 \
 **Tested up to:** 7.2 \
-**Stable tag:** 0.4
+**Stable tag:** 0.4 \
+**License:** GPLv2 or later \
+**License URI:** https://www.gnu.org/licenses/gpl-2.0.html
 
 Adds a shortcode tag [get_latest_post] to display an excerpt from your latest blog post.
 
